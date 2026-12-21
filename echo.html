@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إيكو ٢٤ ساعة — حجز سريع | Echo 24/7 Fast Track — Alaa Clinic</title>
+  <meta name="description" content="إيكو على القلب ٢٤ ساعة طوال أيام الأسبوع في عيادة علاء بالإسكندرية — احجز بسرعة. Echocardiography 24/7 at Alaa Clinic, Alexandria — fast-track booking." />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <meta name="theme-color" content="#10263f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=2" />
+</head>
+<body data-page="echo">
+
+  <div class="page-head echo-head">
+    <div class="wrap">
+      <span class="pill-live"><i></i><span lang="ar">متاح الآن • ٢٤ ساعة / ٧ أيام</span><span lang="en">Available now • 24 hours / 7 days</span></span>
+      <h1><span lang="ar">إيكو على القلب — حجز سريع</span><span lang="en">Echocardiography — fast track</span></h1>
+      <p><span lang="ar">ليل أو نهار، أي يوم في الأسبوع. ابعت طلبك والعيادة تتواصل معاك فوراً على واتساب لتأكيد الميعاد.</span>
+        <span lang="en">Day or night, any day of the week. Send your request and the clinic will contact you on WhatsApp right away to confirm.</span></p>
+      <div id="callRow" class="btn-row hidden" style="margin-top:18px"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <form id="echoForm" class="card form-card" novalidate>
+      <div id="formError" class="notice err hidden"></div>
+
+      <div id="echoSteps">
+        <div class="field">
+          <span><span lang="ar">١. إمتى تحب تعمل الإيكو؟</span><span lang="en">1. When do you need the echo?</span></span>
+          <div class="choice">
+            <label><input type="radio" name="when" value="asap" checked />
+              <span><strong lang="ar">في أسرع وقت</strong><strong lang="en">As soon as possible</strong></span></label>
+            <label><input type="radio" name="when" value="pick" />
+              <span><strong lang="ar">أختار ميعاد</strong><strong lang="en">Pick a time</strong></span></label>
+          </div>
+        </div>
+
+        <div id="pickBox" class="row-2 hidden">
+          <div class="field">
+            <label for="eDay"><span lang="ar">اليوم</span><span lang="en">Day</span></label>
+            <select id="eDay" class="control"></select>
+          </div>
+          <div class="field">
+            <label for="eHour"><span lang="ar">الساعة</span><span lang="en">Time</span></label>
+            <select id="eHour" class="control"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span><span lang="ar">٢. بيانات المريض</span><span lang="en">2. Patient details</span></span>
+        </div>
+        <div class="field">
+          <label for="eName"><span lang="ar">الاسم بالكامل</span><span lang="en">Full name</span></label>
+          <input id="eName" class="control" type="text" autocomplete="name" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ePhone"><span lang="ar">رقم واتساب</span><span lang="en">WhatsApp number</span></label>
+            <input id="ePhone" class="control" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label for="eYear"><span lang="ar">سنة الميلاد</span><span lang="en">Birth year</span></label>
+            <input id="eYear" class="control" type="text" inputmode="numeric" maxlength="4" placeholder="1975" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <span><span lang="ar">النوع</span><span lang="en">Gender</span></span>
+            <div class="choice">
+              <label><input type="radio" name="gender" value="male" /><span lang="ar">ذكر</span><span lang="en">Male</span></label>
+              <label><input type="radio" name="gender" value="female" /><span lang="ar">أنثى</span><span lang="en">Female</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="eArea"><span lang="ar">منطقة السكن</span><span lang="en">Area</span></label>
+            <input id="eArea" class="control" type="text" />
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="eEcg" />
+          <span><span lang="ar">أضف رسم قلب (ECG) مع الإيكو</span><span lang="en">Add an ECG with the echo</span></span>
+        </label>
+        <div class="field">
+          <label for="eNote"><span lang="ar">ملاحظة (اختياري) — مثلاً: طلب من دكتور، أو سبب الفحص</span><span lang="en">Note (optional) — e.g. referring doctor or reason</span></label>
+          <textarea id="eNote" class="control" maxlength="500"></textarea>
+        </div>
+
+        <div class="notice warn">
+          <span lang="ar"><strong>ألم شديد في الصدر أو ضيق تنفس شديد الآن؟</strong> توجّه لأقرب طوارئ أو اتصل بالإسعاف ١٢٣ — لا تنتظر الرد.</span>
+          <span lang="en"><strong>Severe chest pain or breathlessness right now?</strong> Go to the nearest emergency room or call 123 — do not wait for a reply.</span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-echo" style="width:100%">
+          <span lang="ar">أرسل طلب الإيكو السريع</span><span lang="en">Send fast-track echo request</span>
+        </button>
+      </div>
+
+      <div id="successBox" class="success hidden">
+        <div class="tick">✓</div>
+        <h2><span lang="ar">وصل طلبك</span><span lang="en">Request received</span></h2>
+        <p id="successText"></p>
+        <p><span lang="ar">هنكلمك على واتساب خلال دقائق لتأكيد الميعاد. خلي موبايلك جنبك.</span>
+          <span lang="en">We will message you on WhatsApp within minutes to confirm. Keep your phone close.</span></p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-primary" href="index.html#location"><span lang="ar">مكان العيادة</span><span lang="en">Clinic location</span></a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2.109.0"></script>
+  <script>
+    if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"><\/script>');
+  </script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/echo.js?v=1"></script>
+</body>
+</html>

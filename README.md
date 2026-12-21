@@ -9,12 +9,13 @@ Static HTML/CSS/JS, hosted on GitHub Pages at https://alaaclinics.github.io/ (re
 | `index.html` | Home: services, doctors, how it works, location |
 | `book.html` | Booking for new and returning patients (`public_booking_*`, `submit_public_*` RPCs) |
 | `followup.html` | Patient enters mobile + birth year → upcoming/past visits, book follow-up (`public_patient_portal`) |
+| `echo.html` | Echo 24/7 fast-track request → staff ECG/ECHO calendar (`submit_public_echo_request`) |
 | `tips.html` | Health tips |
 
 Settings (phone, WhatsApp, map link, doctor) are at the top of `js/common.js`.
 
 ## Database
-Run `sql/public_patient_portal.sql` once in the Supabase SQL editor (needed by `followup.html`).
+Run once in the Supabase SQL editor: `sql/public_patient_portal.sql` (followup.html) and `sql/public_echo_fast_track.sql` (echo.html).
 
 ## Custom domain (alaaclinic.com)
 1. Buy the domain (Namecheap, Cloudflare, GoDaddy…).

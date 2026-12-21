@@ -36,12 +36,13 @@ window.CLINIC = {
       <a class="logo" href="index.html">
         <img src="assets/alaa-clinic-logo.png" alt="Alaa Clinic logo" />
         <span><strong><span lang="ar">عيادة علاء</span><span lang="en">Alaa Clinic</span></strong>
-        <small><span lang="ar">القلب • الغدد الصماء والسكر</span><span lang="en">Cardiology • Endocrinology & Diabetes</span></small></span>
+        <small><span lang="ar">الغدد الصماء والسكر • القلب</span><span lang="en">Endocrinology & Diabetes • Cardiology</span></small></span>
       </a>
       <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
         ${link('index.html', 'home', 'الرئيسية', 'Home')}
         ${link('index.html#services', 'services', 'الخدمات', 'Services')}
+        ${link('echo.html', 'echo', 'إيكو ٢٤ ساعة', 'Echo 24/7', 'nav-echo')}
         ${link('tips.html', 'tips', 'نصائح صحية', 'Health tips')}
         ${link('followup.html', 'followup', 'متابعتي', 'My follow-up')}
         ${link('book.html', 'book', 'احجز موعد', 'Book now', 'cta')}
@@ -112,6 +113,8 @@ function friendlyError(message) {
   if (m.includes('phone_already_registered') || m.includes('phone already registered'))
     return t('هذا الرقم مسجل بالفعل في العيادة. اختر "زرت العيادة من قبل".', 'This number is already registered. Choose "I have visited before".');
   if (m.includes('too many attempts')) return t('محاولات كثيرة. حاول مرة أخرى بعد ساعة.', 'Too many attempts. Please try again in an hour.');
+  if (m.includes('whatsapp') || m.includes('mobile') || m.includes('egypt'))
+    return t('اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).', 'Enter a valid Egyptian mobile number (11 digits starting with 01).');
   if (m.includes('invalid phone')) return t('رقم الموبايل غير صحيح.', 'The mobile number is not valid.');
   if (m.includes('token') || m.includes('expired'))
     return t('انتهت صلاحية الجلسة. ابحث برقمك مرة أخرى.', 'Your session expired. Please look up your number again.');
