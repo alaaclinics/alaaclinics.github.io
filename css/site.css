@@ -342,3 +342,35 @@ section[id] { scroll-margin-top: 76px; }
 .doc-option.selected { border-color: var(--green); background: var(--green-soft); }
 .doc-option.selected .mono { background: var(--green-dark); }
 .doc-option .state { margin-inline-start: auto; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+/* v5: colour code — endocrine & diabetes green, heart red */
+:root { --endo: #0b7d64; --endo-soft: #e6f6f0; --heart: #d6402a; --heart-soft: #fdecea; }
+.g { color: var(--endo); }
+.r { color: var(--heart); }
+.logo small b { font-weight: 600; }
+.home-hero .lead b { font-weight: 700; }
+.spec.endo svg { stroke: var(--endo); }
+.spec.endo h3 { color: var(--endo); }
+.spec.heart svg { stroke: var(--heart); }
+.spec.heart h3 { color: var(--heart); }
+.spec .tag { background: var(--heart); }
+.doc-option.endo .mono { background: var(--endo); }
+.doc-option.endo strong { color: var(--endo); }
+.doc-option.heart .mono { background: var(--heart); }
+.doc-option.heart strong { color: var(--heart); }
+.doc-option.endo.selected { border-color: var(--endo); background: var(--endo-soft); box-shadow: 0 0 0 1px var(--endo); }
+.doc-option.heart.selected { border-color: var(--heart); background: var(--heart-soft); box-shadow: 0 0 0 1px var(--heart); }
+.doc-option.selected .mono { }
+.doc-option.endo.selected .mono { background: var(--endo); }
+.doc-option.heart.selected .mono { background: var(--heart); }
+.num-card.endo { border-top: 4px solid var(--endo); }
+.num-card.endo .k { color: var(--endo); }
+.num-card.heart { border-top: 4px solid var(--heart); }
+.num-card.heart .k { color: var(--heart); }
+.card.tip.endo { border-top: 4px solid var(--endo); }
+.card.tip.endo h3 { color: var(--endo); }
+.card.tip.heart { border-top: 4px solid var(--heart); }
+.card.tip.heart h3 { color: var(--heart); }
+.echo-band p.c { color: #ff8a75; font-size: 22px; font-weight: 600; }
+.echo-band .wrap { grid-template-columns: 1fr; }
+#callbackBtn { background: var(--heart); } #callbackBtn:hover { background: #b8321f; }

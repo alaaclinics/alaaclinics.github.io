@@ -36,13 +36,13 @@ window.CLINIC = {
       <a class="logo" href="index.html">
         <img src="assets/alaa-clinic-logo.png" alt="Alaa Clinic logo" />
         <span><strong><span lang="ar">عيادة علاء</span><span lang="en">Alaa Clinic</span></strong>
-        <small><span lang="ar">الغدد الصماء والسكر • القلب</span><span lang="en">Endocrinology & Diabetes • Cardiology</span></small></span>
+        <small><span lang="ar"><b class="g">الغدد الصماء والسكر</b> • <b class="r">القلب</b></span><span lang="en"><b class="g">Endocrinology & Diabetes</b> • <b class="r">Cardiology</b></span></small></span>
       </a>
       <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
         ${link('index.html', 'home', 'الرئيسية', 'Home')}
         ${link('index.html#services', 'services', 'الخدمات', 'Services')}
-        ${link('echo.html', 'echo', 'إيكو ٢٤ ساعة', 'Echo 24/7', 'nav-echo')}
+        ${link('echo.html', 'echo', 'إيكو (متاح ٢٤ ساعة طول أيام الأسبوع)', 'Echo (available 24/7)', 'nav-echo')}
         ${link('tips.html', 'tips', 'نصائح', 'Tips')}
         ${link('followup.html', 'followup', 'مواعيدي', 'My visits')}
         ${link('book.html', 'book', 'احجز', 'Book', 'cta')}
