@@ -7,7 +7,7 @@
   <meta name="description" content="احجز موعدك في عيادة علاء أونلاين. Book your appointment at Alaa Clinic online." />
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <meta name="theme-color" content="#10263f" />
-  <link rel="stylesheet" href="css/site.css?v=3" />
+  <link rel="stylesheet" href="css/site.css?v=4" />
 </head>
 <body data-page="book">
 
@@ -20,6 +20,41 @@
   <div class="wrap">
     <form id="bookingForm" class="card form-card" novalidate>
       <div id="formError" class="notice err hidden"></div>
+
+      <div class="doctors-pick" id="doctorsPick">
+        <button type="button" class="doc-option selected" data-doc="ahmed">
+          <span class="mono"><span lang="ar">أ</span><span lang="en">A</span></span>
+          <span><strong><span lang="ar">د/ أحمد علاء</span><span lang="en">Dr. Ahmed Alaa</span></strong>
+            <small><span lang="ar">استشاري ومدرس الغدد الصماء — جامعة الإسكندرية</span><span lang="en">Consultant & Lecturer of Endocrinology — Alexandria University</span></small></span>
+        </button>
+        <button type="button" class="doc-option" data-doc="mohamed">
+          <span class="mono"><span lang="ar">م</span><span lang="en">M</span></span>
+          <span><strong><span lang="ar">د/ محمد علاء</span><span lang="en">Dr. Mohamed Alaa</span></strong>
+            <small><span lang="ar">مدرس مساعد أمراض القلب</span><span lang="en">Assistant Lecturer of Cardiology</span></small></span>
+        </button>
+      </div>
+
+      <div id="callbackBox" class="hidden">
+        <div class="notice info"><span lang="ar">غير متاح الآن. اترك اسمك ورقمك وسنتواصل قريباً.</span><span lang="en">Not available now. Leave your name and number and we will contact you soon.</span></div>
+        <div id="callbackForm">
+          <div class="row-2">
+            <div class="field">
+              <label for="cName"><span lang="ar">الاسم</span><span lang="en">Name</span></label>
+              <input id="cName" class="control" type="text" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="cPhone"><span lang="ar">رقم الموبايل</span><span lang="en">Mobile</span></label>
+              <input id="cPhone" class="control" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" />
+            </div>
+          </div>
+          <button type="button" id="callbackBtn" class="btn btn-primary" style="width:100%"><span lang="ar">إرسال</span><span lang="en">Send</span></button>
+        </div>
+        <div id="callbackDone" class="success hidden">
+          <div class="tick">✓</div>
+          <h2><span lang="ar">تم الإرسال</span><span lang="en">Sent</span></h2>
+          <p><span lang="ar">سنتواصل معك قريباً.</span><span lang="en">We will contact you soon.</span></p>
+        </div>
+      </div>
 
       <div id="bookingSteps">
         <!-- 1. Who -->
@@ -118,6 +153,6 @@
     if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"><\/script>');
   </script>
   <script src="js/common.js?v=3"></script>
-  <script src="js/book.js?v=2"></script>
+  <script src="js/book.js?v=3"></script>
 </body>
 </html>

@@ -20,6 +20,32 @@
   }
   applyMode();
 
+  // Doctor choice: Dr. Ahmed books normally; Dr. Mohamed = leave name + number.
+  const pick = $('doctorsPick');
+  pick.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-doc]');
+    if (!b) return;
+    pick.querySelectorAll('[data-doc]').forEach((x) => x.classList.toggle('selected', x === b));
+    const callback = b.dataset.doc === 'mohamed';
+    $('callbackBox').classList.toggle('hidden', !callback);
+    $('bookingSteps').classList.toggle('hidden', callback);
+    showError('');
+  });
+
+  $('callbackBtn').addEventListener('click', async () => {
+    showError('');
+    const name = $('cName').value.trim();
+    const phone = latinDigits($('cPhone').value).trim();
+    if (name.length < 3) return showError(t('اكتب الاسم.', 'Please enter your name.'));
+    if (phone.replace(/\D/g, '').length < 10) return showError(t('اكتب رقم الموبايل صحيح.', 'Enter a valid mobile number.'));
+    $('callbackBtn').disabled = true;
+    const { error } = await sb.rpc('submit_public_callback', { p_name: name, p_phone: phone, p_doctor: 'mohamed.alaa' });
+    $('callbackBtn').disabled = false;
+    if (error) return showError(friendlyError(error.message));
+    $('callbackForm').classList.add('hidden');
+    $('callbackDone').classList.remove('hidden');
+  });
+
   function showError(msg) {
     $('formError').textContent = msg;
     $('formError').classList.toggle('hidden', !msg);
