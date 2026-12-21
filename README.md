@@ -1,7 +1,7 @@
 # Alaa Clinic — patient website
 
 Public site for patients (Arabic + English): clinic info, online booking, "My follow-up", health tips.
-Static HTML/CSS/JS, hosted on GitHub Pages. Uses the same Supabase database as the staff app
+Static HTML/CSS/JS, hosted on GitHub Pages at https://alaaclinics.github.io/ (repo alaaclinics/alaaclinics.github.io). Uses the same Supabase database as the staff app
 (`drmohamedalaa90/clinic`) through public, security-definer RPCs only.
 
 | Page | What it does |
@@ -21,5 +21,5 @@ Run `sql/public_patient_portal.sql` once in the Supabase SQL editor (needed by `
 2. Add a file named `CNAME` in this repo containing `alaaclinic.com`.
 3. At the domain provider add DNS records:
    - `A` @ → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-   - `CNAME` www → `drmohamedalaa90.github.io`
+   - `CNAME` www → `alaaclinics.github.io`
 4. GitHub repo → Settings → Pages → tick **Enforce HTTPS** once the certificate is issued.
