@@ -43,9 +43,9 @@ window.CLINIC = {
         ${link('index.html', 'home', 'الرئيسية', 'Home')}
         ${link('index.html#services', 'services', 'الخدمات', 'Services')}
         ${link('echo.html', 'echo', 'إيكو ٢٤ ساعة', 'Echo 24/7', 'nav-echo')}
-        ${link('tips.html', 'tips', 'نصائح صحية', 'Health tips')}
-        ${link('followup.html', 'followup', 'متابعتي', 'My follow-up')}
-        ${link('book.html', 'book', 'احجز موعد', 'Book now', 'cta')}
+        ${link('tips.html', 'tips', 'نصائح', 'Tips')}
+        ${link('followup.html', 'followup', 'مواعيدي', 'My visits')}
+        ${link('book.html', 'book', 'احجز', 'Book', 'cta')}
         <button class="lang-toggle" type="button"><span lang="ar">English</span><span lang="en">عربي</span></button>
       </nav>
     </div>`;
@@ -59,16 +59,16 @@ window.CLINIC = {
   footer.innerHTML = `
     <div class="wrap">
       <div>
-        <strong><span lang="ar">عيادة علاء (ACED)</span><span lang="en">Alaa Clinic (ACED)</span></strong><br />
+        <strong><span lang="ar">عيادة علاء</span><span lang="en">Alaa Clinic</span></strong><br />
         <span lang="ar">125 شارع بورسعيد، الإبراهيمية، الإسكندرية — فوق مراتب يانسن</span>
         <span lang="en">125 Port Said St., Ibrahimia, Alexandria — above Janssen Mattresses</span>
       </div>
       <div>
-        <a href="${c.MAP_URL}" target="_blank" rel="noopener">📍 <span lang="ar">الموقع على الخريطة</span><span lang="en">Open in Google Maps</span></a>
+        <a href="${c.MAP_URL}" target="_blank" rel="noopener">📍 <span lang="ar">الخريطة</span><span lang="en">Map</span></a>
         ${c.PHONE ? `<br /><a href="tel:${c.PHONE}">📞 ${c.PHONE}</a>` : ''}
         ${c.WHATSAPP ? `<br /><a href="https://wa.me/${c.WHATSAPP}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}
       </div>
-      <div>© ${new Date().getFullYear()} ACED</div>
+      <div>© ${new Date().getFullYear()} <span lang="ar">عيادة علاء</span><span lang="en">Alaa Clinic</span></div>
     </div>`;
   document.body.append(footer);
 })();

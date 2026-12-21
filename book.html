@@ -7,14 +7,13 @@
   <meta name="description" content="احجز موعدك في عيادة علاء أونلاين. Book your appointment at Alaa Clinic online." />
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <meta name="theme-color" content="#10263f" />
-  <link rel="stylesheet" href="css/site.css?v=2" />
+  <link rel="stylesheet" href="css/site.css?v=3" />
 </head>
 <body data-page="book">
 
   <div class="page-head">
     <div class="wrap">
       <h1><span lang="ar">احجز موعد</span><span lang="en">Book an appointment</span></h1>
-      <p><span lang="ar">اختار الميعاد المناسب لك، وهنأكد معاك قبل الزيارة.</span><span lang="en">Choose a time that suits you; we will confirm with you before the visit.</span></p>
     </div>
   </div>
 
@@ -25,12 +24,12 @@
       <div id="bookingSteps">
         <!-- 1. Who -->
         <div class="field">
-          <span><span lang="ar">١. هل زرت العيادة من قبل؟</span><span lang="en">1. Have you visited the clinic before?</span></span>
+          <span><span lang="ar">زرت العيادة قبل كده؟</span><span lang="en">Visited before?</span></span>
           <div class="choice">
             <label><input type="radio" name="mode" value="new" checked />
-              <span lang="ar">أول مرة</span><span lang="en">First visit</span></label>
+              <span lang="ar">لا، أول مرة</span><span lang="en">No, first visit</span></label>
             <label><input type="radio" name="mode" value="returning" />
-              <span lang="ar">زرت العيادة من قبل</span><span lang="en">I have visited before</span></label>
+              <span lang="ar">نعم</span><span lang="en">Yes</span></label>
           </div>
         </div>
 
@@ -44,17 +43,16 @@
             <div class="field" id="rYearField">
               <label for="rYear"><span lang="ar">سنة الميلاد</span><span lang="en">Birth year</span></label>
               <input id="rYear" class="control" type="text" inputmode="numeric" maxlength="4" placeholder="1975" />
-              <small><span lang="ar">اختياري إلا لو الرقم مسجل لأكثر من شخص.</span><span lang="en">Optional unless the number is shared by more than one patient.</span></small>
             </div>
           </div>
-          <button type="button" id="findBtn" class="btn btn-outline"><span lang="ar">ابحث عن ملفي</span><span lang="en">Find my file</span></button>
+          <button type="button" id="findBtn" class="btn btn-outline"><span lang="ar">بحث</span><span lang="en">Search</span></button>
           <div id="returningResult" style="margin-top:14px"></div>
         </div>
 
         <!-- New patient -->
         <div id="newBox">
           <div class="field">
-            <label for="nName"><span lang="ar">الاسم بالكامل (بالعربي)</span><span lang="en">Full name (in Arabic if possible)</span></label>
+            <label for="nName"><span lang="ar">الاسم</span><span lang="en">Name</span></label>
             <input id="nName" class="control" type="text" autocomplete="name" />
           </div>
           <div class="row-2">
@@ -79,7 +77,7 @@
             <input id="nArea" class="control" type="text" placeholder="" />
           </div>
           <div class="field">
-            <label for="nComplaint"><span lang="ar">سبب الزيارة (اختياري)</span><span lang="en">Reason for visit (optional)</span></label>
+            <label for="nComplaint"><span lang="ar">الشكوى</span><span lang="en">Complaint</span></label>
             <textarea id="nComplaint" class="control" maxlength="400"></textarea>
           </div>
         </div>
@@ -87,29 +85,29 @@
         <!-- 2. When -->
         <div id="whenBox">
           <div class="field">
-            <span><span lang="ar">٢. اختار اليوم</span><span lang="en">2. Choose a day</span></span>
+            <span><span lang="ar">اليوم</span><span lang="en">Day</span></span>
             <div id="days" class="slots"></div>
           </div>
           <div class="field">
-            <span><span lang="ar">٣. اختار الساعة</span><span lang="en">3. Choose a time</span></span>
+            <span><span lang="ar">الساعة</span><span lang="en">Time</span></span>
             <div id="slots" class="slots"></div>
           </div>
           <div id="availability" class="notice info"></div>
         </div>
 
         <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%">
-          <span lang="ar">تأكيد الحجز</span><span lang="en">Confirm booking</span>
+          <span lang="ar">احجز</span><span lang="en">Book</span>
         </button>
       </div>
 
       <div id="successBox" class="success hidden">
         <div class="big">✅</div>
-        <h2><span lang="ar">تم استلام حجزك</span><span lang="en">Your booking was received</span></h2>
+        <h2><span lang="ar">تم الحجز</span><span lang="en">Booked</span></h2>
         <p id="successText"></p>
-        <p><span lang="ar">السكرتارية هتتواصل معاك على واتساب لتأكيد الموعد.</span><span lang="en">Our reception will contact you on WhatsApp to confirm.</span></p>
+        <p><span lang="ar">هنأكد معاك على واتساب.</span><span lang="en">We will confirm on WhatsApp.</span></p>
         <div class="btn-row" style="justify-content:center">
-          <a class="btn btn-primary" href="followup.html"><span lang="ar">متابعة مواعيدي</span><span lang="en">My follow-up</span></a>
-          <a class="btn btn-outline" href="index.html#location"><span lang="ar">مكان العيادة</span><span lang="en">Clinic location</span></a>
+          <a class="btn btn-primary" href="followup.html"><span lang="ar">مواعيدي</span><span lang="en">My visits</span></a>
+          <a class="btn btn-outline" href="index.html#location"><span lang="ar">العنوان</span><span lang="en">Address</span></a>
         </div>
       </div>
     </form>
@@ -119,7 +117,7 @@
   <script>
     if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"><\/script>');
   </script>
-  <script src="js/common.js?v=2"></script>
-  <script src="js/book.js?v=1"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/book.js?v=2"></script>
 </body>
 </html>

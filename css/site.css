@@ -317,3 +317,16 @@ details.faq p { margin: 10px 0 0; color: #4a5a70; }
 .doc-card h3 { margin: 0; }
 .doc-card p { margin: 2px 0 0; color: var(--muted); }
 section[id] { scroll-margin-top: 76px; }
+
+/* v3: leaner home */
+.home-hero { padding: 64px 0 56px; }
+.home-hero .lead { font-size: 17px; line-height: 1.9; }
+.spec { grid-template-columns: 60px 54px 1fr 1.4fr; }
+.spec h3 { font-size: 20px; }
+.hint { align-items: center; }
+.hint p { min-height: 0; font-size: 19px; color: var(--ink); font-weight: 600; }
+.clock { grid-template-columns: repeat(2, 1fr); max-width: 320px; }
+.echo-band h2 { font-size: clamp(32px, 5vw, 52px); }
+.fine { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+.numbers .num-card p { font-size: 13px; }
+.notice:empty { display: none; }

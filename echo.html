@@ -10,16 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=2" />
+  <link rel="stylesheet" href="css/site.css?v=3" />
 </head>
 <body data-page="echo">
 
   <div class="page-head echo-head">
     <div class="wrap">
-      <span class="pill-live"><i></i><span lang="ar">متاح الآن • ٢٤ ساعة / ٧ أيام</span><span lang="en">Available now • 24 hours / 7 days</span></span>
-      <h1><span lang="ar">إيكو على القلب — حجز سريع</span><span lang="en">Echocardiography — fast track</span></h1>
-      <p><span lang="ar">ليل أو نهار، أي يوم في الأسبوع. ابعت طلبك والعيادة تتواصل معاك فوراً على واتساب لتأكيد الميعاد.</span>
-        <span lang="en">Day or night, any day of the week. Send your request and the clinic will contact you on WhatsApp right away to confirm.</span></p>
+      <span class="pill-live"><i></i><span lang="ar">متاح الآن</span><span lang="en">Available now</span></span>
+      <h1><span lang="ar">إيكو ٢٤ ساعة</span><span lang="en">Echo 24/7</span></h1>
+      <p><span lang="ar">هنأكد معاك على واتساب.</span><span lang="en">We confirm on WhatsApp.</span></p>
       <div id="callRow" class="btn-row hidden" style="margin-top:18px"></div>
     </div>
   </div>
@@ -30,12 +29,12 @@
 
       <div id="echoSteps">
         <div class="field">
-          <span><span lang="ar">١. إمتى تحب تعمل الإيكو؟</span><span lang="en">1. When do you need the echo?</span></span>
+          <span><span lang="ar">الميعاد</span><span lang="en">When</span></span>
           <div class="choice">
             <label><input type="radio" name="when" value="asap" checked />
-              <span><strong lang="ar">في أسرع وقت</strong><strong lang="en">As soon as possible</strong></span></label>
+              <span><strong lang="ar">الآن</strong><strong lang="en">Now</strong></span></label>
             <label><input type="radio" name="when" value="pick" />
-              <span><strong lang="ar">أختار ميعاد</strong><strong lang="en">Pick a time</strong></span></label>
+              <span><strong lang="ar">ميعاد آخر</strong><strong lang="en">Later</strong></span></label>
           </div>
         </div>
 
@@ -51,10 +50,7 @@
         </div>
 
         <div class="field">
-          <span><span lang="ar">٢. بيانات المريض</span><span lang="en">2. Patient details</span></span>
-        </div>
-        <div class="field">
-          <label for="eName"><span lang="ar">الاسم بالكامل</span><span lang="en">Full name</span></label>
+          <label for="eName"><span lang="ar">الاسم</span><span lang="en">Name</span></label>
           <input id="eName" class="control" type="text" autocomplete="name" />
         </div>
         <div class="row-2">
@@ -82,31 +78,30 @@
         </div>
         <label class="check">
           <input type="checkbox" id="eEcg" />
-          <span><span lang="ar">أضف رسم قلب (ECG) مع الإيكو</span><span lang="en">Add an ECG with the echo</span></span>
+          <span><span lang="ar">+ رسم قلب</span><span lang="en">+ ECG</span></span>
         </label>
         <div class="field">
-          <label for="eNote"><span lang="ar">ملاحظة (اختياري) — مثلاً: طلب من دكتور، أو سبب الفحص</span><span lang="en">Note (optional) — e.g. referring doctor or reason</span></label>
+          <label for="eNote"><span lang="ar">ملاحظة</span><span lang="en">Note</span></label>
           <textarea id="eNote" class="control" maxlength="500"></textarea>
         </div>
 
         <div class="notice warn">
-          <span lang="ar"><strong>ألم شديد في الصدر أو ضيق تنفس شديد الآن؟</strong> توجّه لأقرب طوارئ أو اتصل بالإسعاف ١٢٣ — لا تنتظر الرد.</span>
-          <span lang="en"><strong>Severe chest pain or breathlessness right now?</strong> Go to the nearest emergency room or call 123 — do not wait for a reply.</span>
+          <span lang="ar">ألم شديد في الصدر؟ اتصل بالإسعاف <strong>١٢٣</strong></span>
+          <span lang="en">Severe chest pain? Call <strong>123</strong></span>
         </div>
 
         <button type="submit" id="submitBtn" class="btn btn-echo" style="width:100%">
-          <span lang="ar">أرسل طلب الإيكو السريع</span><span lang="en">Send fast-track echo request</span>
+          <span lang="ar">احجز</span><span lang="en">Book</span>
         </button>
       </div>
 
       <div id="successBox" class="success hidden">
         <div class="tick">✓</div>
-        <h2><span lang="ar">وصل طلبك</span><span lang="en">Request received</span></h2>
+        <h2><span lang="ar">تم الحجز</span><span lang="en">Booked</span></h2>
         <p id="successText"></p>
-        <p><span lang="ar">هنكلمك على واتساب خلال دقائق لتأكيد الميعاد. خلي موبايلك جنبك.</span>
-          <span lang="en">We will message you on WhatsApp within minutes to confirm. Keep your phone close.</span></p>
+        <p><span lang="ar">هنكلمك على واتساب.</span><span lang="en">We will message you on WhatsApp.</span></p>
         <div class="btn-row" style="justify-content:center">
-          <a class="btn btn-primary" href="index.html#location"><span lang="ar">مكان العيادة</span><span lang="en">Clinic location</span></a>
+          <a class="btn btn-primary" href="index.html#location"><span lang="ar">العنوان</span><span lang="en">Address</span></a>
         </div>
       </div>
     </form>
@@ -116,7 +111,7 @@
   <script>
     if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"><\/script>');
   </script>
-  <script src="js/common.js?v=2"></script>
-  <script src="js/echo.js?v=1"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/echo.js?v=2"></script>
 </body>
 </html>

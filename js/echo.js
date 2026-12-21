@@ -99,7 +99,7 @@
       return showError(friendlyError(error.message));
     }
     $('successText').innerHTML = `<strong>${
-      asap ? t('في أسرع وقت', 'As soon as possible') : escapeHtml(fmtDateTime(when))
+      asap ? t('الآن', 'Now') : escapeHtml(fmtDateTime(when))
     }</strong> — ${t('إيكو', 'Echo')}${$('eEcg').checked ? ' + ECG' : ''}`;
     $('echoSteps').classList.add('hidden');
     $('successBox').classList.remove('hidden');

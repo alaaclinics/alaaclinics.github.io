@@ -35,7 +35,7 @@
   form.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener('change', applyMode));
 
   function showReturningFound(name) {
-    $('returningResult').innerHTML = `<div class="notice ok">✅ ${t('أهلاً', 'Welcome')} <strong>${escapeHtml(name || '')}</strong> — ${t('اختار الميعاد بالأسفل.', 'choose your time below.')}</div>`;
+    $('returningResult').innerHTML = `<div class="notice ok">✅ ${t('أهلاً', 'Welcome')} <strong>${escapeHtml(name || '')}</strong></div>`;
   }
 
   $('findBtn').addEventListener('click', async () => {
@@ -54,11 +54,11 @@
       showReturningFound(data.registered_name);
     } else if (data && data.needs_birth_year) {
       state.token = null;
-      $('returningResult').innerHTML = `<div class="notice info">${t('الرقم مسجل لأكثر من شخص. اكتب سنة الميلاد واضغط بحث.', 'This number belongs to more than one patient. Enter the birth year and search again.')}</div>`;
+      $('returningResult').innerHTML = `<div class="notice info">${t('اكتب سنة الميلاد.', 'Enter your birth year.')}</div>`;
       $('rYear').focus();
     } else {
       state.token = null;
-      $('returningResult').innerHTML = `<div class="notice err">${t('لم نجد ملفاً بهذا الرقم. لو أول زيارة اختار "أول مرة".', 'No file found for this number. If this is your first visit choose "First visit".')}</div>`;
+      $('returningResult').innerHTML = `<div class="notice err">${t('الرقم غير مسجل.', 'Number not found.')}</div>`;
     }
   });
 
@@ -80,22 +80,22 @@
     box.innerHTML = state.days.map((d) => `
       <button type="button" data-day="${d.clinic_date}" class="${state.day === d.clinic_date ? 'selected' : ''}">
         ${escapeHtml(fmtDay(d.clinic_date))}
-        <small>${d.available_places} ${t('مكان متاح', 'places left')}</small>
+        <small>${d.available_places}</small>
       </button>`).join('');
   }
 
   function renderSlots() {
     const box = $('slots');
-    if (!state.day) { box.innerHTML = ''; $('availability').textContent = t('اختار اليوم أولاً.', 'Choose a day first.'); return; }
+    if (!state.day) { box.innerHTML = ''; $('availability').textContent = ''; return; }
     if (!state.slots.length) { box.innerHTML = ''; $('availability').textContent = t('لا توجد ساعات متاحة في هذا اليوم.', 'No times left on this day.'); return; }
     box.innerHTML = state.slots.map((s, i) => `
       <button type="button" data-i="${i}" class="${state.slot === s ? 'selected' : ''}">
         ${escapeHtml(fmtTime(s.slot_start))}
-        <small>${s.remaining_capacity} ${t('متاح', 'left')}</small>
+        <small>${s.remaining_capacity}</small>
       </button>`).join('');
     $('availability').textContent = state.slot
       ? `${t('موعدك', 'Your time')}: ${fmtDay(state.day)} — ${fmtTime(state.slot.slot_start)}`
-      : t('اختار الساعة المناسبة.', 'Choose a time.');
+      : '';
   }
 
   async function loadDays() {
@@ -104,7 +104,7 @@
     if (error) throw error;
     state.days = (data || []).filter((d) => d.available_places > 0);
     renderDays();
-    if (state.days.length) $('availability').textContent = t('اختار اليوم.', 'Choose a day.');
+    if (state.days.length) $('availability').textContent = '';
   }
 
   async function loadSlots() {

@@ -31,14 +31,14 @@
 
   function render() {
     if (!data) return;
-    $('hello').textContent = `${t('أهلاً', 'Hello')} ${data.first_name || ''} 👋`;
+    $('hello').textContent = `${t('أهلاً', 'Hello')} ${data.first_name || ''}`;
     $('mrn').textContent = data.mrn ? `${t('رقم الملف', 'File number')}: ${data.mrn}` : '';
     $('upcoming').innerHTML = data.upcoming.length
       ? data.upcoming.map(row).join('')
-      : `<li><span>${t('لا توجد مواعيد قادمة.', 'No upcoming appointments.')}</span></li>`;
+      : `<li><span>${t('لا يوجد', 'None')}</span></li>`;
     $('past').innerHTML = data.past.length
       ? data.past.map(row).join('')
-      : `<li><span>${t('لا توجد زيارات سابقة مسجلة.', 'No past visits recorded.')}</span></li>`;
+      : `<li><span>${t('لا يوجد', 'None')}</span></li>`;
   }
   document.addEventListener('langchange', render);
 
@@ -55,8 +55,7 @@
     $('go').disabled = false;
     if (res.error) return showError(friendlyError(res.error.message));
     if (!res.data || !res.data.found) {
-      return showError(t('لم نجد ملفاً بهذه البيانات. تأكد من الرقم وسنة الميلاد، أو احجز كأول زيارة.',
-        'No file matches these details. Check the number and birth year, or book as a first visit.'));
+      return showError(t('البيانات غير صحيحة.', 'Details not found.'));
     }
     data = { ...res.data, at: Date.now() };
     $('lookup').classList.add('hidden');
