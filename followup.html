@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متابعتي | My follow-up — Alaa Clinic</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <meta name="theme-color" content="#10263f" />
+  <link rel="stylesheet" href="css/site.css?v=1" />
+</head>
+<body data-page="followup">
+
+  <div class="page-head">
+    <div class="wrap">
+      <h1><span lang="ar">متابعتي</span><span lang="en">My follow-up</span></h1>
+      <p><span lang="ar">شوف مواعيدك القادمة وزياراتك السابقة، واحجز المتابعة.</span><span lang="en">See your upcoming appointments and past visits, and book your follow-up.</span></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card form-card">
+      <div id="err" class="notice err hidden"></div>
+
+      <form id="lookup" novalidate>
+        <div class="notice info">
+          <span lang="ar">🔒 اكتب رقم الموبايل المسجل في العيادة وسنة ميلادك.</span>
+          <span lang="en">🔒 Enter the mobile number registered at the clinic and your birth year.</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="phone"><span lang="ar">رقم الموبايل</span><span lang="en">Mobile number</span></label>
+            <input id="phone" class="control" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label for="year"><span lang="ar">سنة الميلاد</span><span lang="en">Birth year</span></label>
+            <input id="year" class="control" type="text" inputmode="numeric" maxlength="4" placeholder="1975" />
+          </div>
+        </div>
+        <button id="go" class="btn btn-primary" style="width:100%"><span lang="ar">عرض متابعتي</span><span lang="en">Show my follow-up</span></button>
+      </form>
+
+      <div id="result" class="hidden">
+        <h2 id="hello" style="margin-top:0"></h2>
+        <p id="mrn" style="color:var(--muted);margin-top:-8px"></p>
+
+        <h3><span lang="ar">مواعيدك القادمة</span><span lang="en">Upcoming appointments</span></h3>
+        <ul id="upcoming" class="visit-list"></ul>
+
+        <div class="btn-row" style="margin:18px 0 26px">
+          <button id="bookFollow" type="button" class="btn btn-primary"><span lang="ar">احجز موعد متابعة</span><span lang="en">Book a follow-up visit</span></button>
+          <button id="signOut" type="button" class="btn btn-outline"><span lang="ar">خروج</span><span lang="en">Sign out</span></button>
+        </div>
+
+        <h3><span lang="ar">زياراتك السابقة</span><span lang="en">Past visits</span></h3>
+        <ul id="past" class="visit-list"></ul>
+
+        <p class="disclaimer">
+          <span lang="ar">لأي استفسار عن نتائجك أو علاجك، اسأل الطبيب في زيارتك القادمة.</span>
+          <span lang="en">For questions about your results or treatment, ask your doctor at your next visit.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2.109.0"></script>
+  <script>
+    if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"><\/script>');
+  </script>
+  <script src="js/common.js?v=1"></script>
+  <script src="js/followup.js?v=1"></script>
+</body>
+</html>
