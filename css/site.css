@@ -416,3 +416,7 @@ section[id] { scroll-margin-top: 76px; }
 .qscore .big { font-size: 40px; font-weight: 700; line-height: 1.2; direction: ltr; }
 .qscore small { display: block; margin-top: 6px; color: #9fb0c4; }
 @media (max-width: 880px) { .quiz { grid-template-columns: 1fr; } }
+
+/* v8 */
+.btn-echo .short { display: none; }
+@media (max-width: 760px) { .home-hero .btn-echo .long { display: none; } .home-hero .btn-echo .short { display: inline; } }
