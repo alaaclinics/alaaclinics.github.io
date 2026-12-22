@@ -35,10 +35,9 @@ window.CLINIC = {
     <div class="wrap">
       <a class="logo" href="index.html">
         <img src="assets/alaa-clinic-logo.png" alt="Alaa Clinic logo" />
-        <span><strong><span lang="ar">عيادة علاء</span><span lang="en">Alaa Clinic</span></strong>
-        <small><span lang="ar"><b class="g">الغدد الصماء والسكر</b> • <b class="r">القلب</b></span><span lang="en"><b class="g">Endocrinology & Diabetes</b> • <b class="r">Cardiology</b></span></small></span>
+        <strong>عيادة علاء</strong>
       </a>
-      <button class="menu-btn" aria-label="Menu">☰</button>
+      <button class="menu-btn" type="button" aria-label="Menu"><span class="ico">☰</span> <span lang="ar">القائمة</span><span lang="en">Menu</span></button>
       <nav class="nav">
         ${link('index.html', 'home', 'الرئيسية', 'Home')}
         ${link('index.html#services', 'services', 'الخدمات', 'Services')}

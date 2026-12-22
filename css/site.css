@@ -420,3 +420,15 @@ section[id] { scroll-margin-top: 76px; }
 /* v8 */
 .btn-echo .short { display: none; }
 @media (max-width: 760px) { .home-hero .btn-echo .long { display: none; } .home-hero .btn-echo .short { display: inline; } }
+
+/* v9: header logo + name, labelled menu, echo CTA */
+.site-header .wrap { min-height: 92px; padding-top: 8px; padding-bottom: 8px; }
+.logo { flex-direction: column; gap: 2px; align-items: center; }
+.logo img { height: 58px; }
+.logo strong { font-size: 15px; font-weight: 700; color: var(--ink); }
+.menu-btn { font: inherit; font-size: 16px; font-weight: 700; display: none; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
+.menu-btn .ico { font-size: 20px; line-height: 1; }
+@media (max-width: 820px) { .menu-btn { display: inline-flex; } .nav { top: 100%; } }
+section[id] { scroll-margin-top: 110px; }
+.echo-cta { display: inline-flex; flex-direction: column; align-items: center; gap: 0; line-height: 1.35; }
+.echo-cta small { font-size: 13px; font-weight: 500; opacity: .92; }
