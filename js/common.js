@@ -10,6 +10,17 @@ window.CLINIC = {
   WHATSAPP: '', // international format without +, e.g. 2010xxxxxxxx
 };
 
+// A reload always opens at the top of the page
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+(function () {
+  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload') {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener('load', () => window.scrollTo(0, 0));
+  }
+})();
+
 (function () {
   const saved = localStorage.getItem('clinic-lang');
   const lang = saved === 'en' || saved === 'ar' ? saved : 'ar';
@@ -35,6 +46,8 @@ window.CLINIC = {
     <div class="wrap">
       <a class="logo" href="index.html">
         <img src="assets/alaa-clinic-logo.png" alt="Alaa Clinic logo" />
+        <span class="logo-en" lang="">Alaa Clinic</span>
+        <svg class="logo-ecg" viewBox="0 0 160 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9H52l4-3 4 3h8l3 3 5-11 5 14 3-6h10l5-3 5 3H160"/></svg>
       </a>
       <button class="menu-btn" type="button" aria-label="Menu"><span class="ico">☰</span> <span lang="ar">القائمة</span><span lang="en">Menu</span></button>
       <nav class="nav">

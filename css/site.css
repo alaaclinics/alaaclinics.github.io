@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&family=Cormorant+Garamond:wght@600;700&display=swap');
 
 :root {
   --navy: #10263f;
@@ -480,3 +480,23 @@ html[lang="en"] .doc-option strong { font-family: inherit; font-size: 17px; }
 .home-hero .wrap > div { min-width: 0; }
 .doc .dtxt { flex: 0 1 auto; }
 .doc { gap: 22px; }
+
+/* v16: animated logo, label highlight, aligned sketches */
+.logo { gap: 0; }
+.logo img { animation: logoIn 1s cubic-bezier(.2,.8,.2,1) both, logoBeat 5s ease-in-out 1.4s infinite; transform-origin: center; }
+.logo-en { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 22px; letter-spacing: .14em; color: var(--endo); direction: ltr; line-height: 1.1; margin-top: 4px; animation: titleIn 1.3s cubic-bezier(.2,.8,.2,1) .35s both; }
+.logo-ecg { width: 150px; height: 14px; fill: none; stroke: var(--heart); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 240; stroke-dashoffset: 240; animation: ecgDraw 3.2s ease-in-out 1s infinite; opacity: .85; }
+@keyframes logoIn { from { opacity: 0; transform: translateY(-8px) scale(.85); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes logoBeat { 0%, 86%, 100% { transform: scale(1); } 90% { transform: scale(1.05); } 94% { transform: scale(.99); } 97% { transform: scale(1.03); } }
+@keyframes titleIn { from { opacity: 0; letter-spacing: .6em; clip-path: inset(0 50% 0 50%); } to { opacity: 1; letter-spacing: .14em; clip-path: inset(0 0 0 0); } }
+@keyframes ecgDraw { 0% { stroke-dashoffset: 240; } 55% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: .85; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .logo img, .logo-en, .logo-ecg { animation: none; stroke-dashoffset: 0; } }
+@media (max-width: 820px) { .logo-en { font-size: 18px; } .logo-ecg { width: 120px; } }
+
+.ticket .next { background: none; padding: 0; margin-top: 10px; font-size: 22px; }
+.ticket-top small { display: inline-block; background: #ffe14d; color: var(--ink); font-size: 19px; font-weight: 800; padding: 4px 14px; border-radius: 8px; }
+
+.docs { grid-template-columns: max-content 92px; column-gap: 22px; row-gap: 16px; align-items: center; justify-content: start; }
+.doc { display: contents; }
+.doc .sketch { order: 0; }
+@media (max-width: 760px) { .docs { grid-template-columns: minmax(0, max-content) 76px; column-gap: 14px; } }
