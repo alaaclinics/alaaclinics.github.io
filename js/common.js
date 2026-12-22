@@ -45,9 +45,10 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   header.innerHTML = `
     <div class="wrap">
       <a class="logo" href="index.html">
-        <img src="assets/alaa-clinic-logo.png" alt="Alaa Clinic logo" />
+        <img src="assets/ac-mark.png" alt="Alaa Clinic" />
         <span class="logo-en" lang="">Alaa Clinic</span>
         <svg class="logo-ecg" viewBox="0 0 160 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9H52l4-3 4 3h8l3 3 5-11 5 14 3-6h10l5-3 5 3H160"/></svg>
+        <span class="logo-sub" lang="">for Cardiology &amp; Endocrinology</span>
       </a>
       <button class="menu-btn" type="button" aria-label="Menu"><span class="ico">☰</span> <span lang="ar">القائمة</span><span lang="en">Menu</span></button>
       <nav class="nav">
