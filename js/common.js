@@ -35,7 +35,6 @@ window.CLINIC = {
     <div class="wrap">
       <a class="logo" href="index.html">
         <img src="assets/alaa-clinic-logo.png" alt="Alaa Clinic logo" />
-        <strong>عيادة علاء</strong>
       </a>
       <button class="menu-btn" type="button" aria-label="Menu"><span class="ico">☰</span> <span lang="ar">القائمة</span><span lang="en">Menu</span></button>
       <nav class="nav">
