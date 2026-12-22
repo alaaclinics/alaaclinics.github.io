@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <meta name="theme-color" content="#0f1f33" />
-  <link rel="stylesheet" href="css/site.css?v=6" />
+  <link rel="stylesheet" href="css/site.css?v=7" />
 </head>
 <body data-page="home">
 
@@ -96,40 +96,13 @@
     </div>
   </section>
 
-  <section class="block" id="numbers">
+  <section class="block" id="quiz-section">
     <div class="wrap">
       <div class="section-head">
-        <h2><span lang="ar">اعرف أرقامك</span><span lang="en">Know your numbers</span></h2>
+        <h2><span lang="ar">اختبر معلوماتك الطبية</span><span lang="en">Test your health knowledge</span></h2>
+        <p><span lang="ar">٣ أسئلة جديدة كل يوم</span><span lang="en">3 new questions every day</span></p>
       </div>
-      <div class="numbers">
-        <div class="num-card endo">
-          <div class="k">TSH</div>
-          <div class="v">0.4 – 4 <small>mIU/L</small></div>
-          <div class="bar"></div>
-        </div>
-        <div class="num-card endo">
-          <div class="k"><span lang="ar">سكر صائم</span><span lang="en">Fasting sugar</span></div>
-          <div class="v">70 – 99 <small>mg/dL</small></div>
-          <div class="bar up"></div>
-        </div>
-        <div class="num-card endo">
-          <div class="k"><span lang="ar">تراكمي</span><span lang="en">HbA1c</span></div>
-          <div class="v">&lt; 7 <small>%</small></div>
-          <div class="bar up"></div>
-          <p><span lang="ar">لمرضى السكر</span><span lang="en">with diabetes</span></p>
-        </div>
-        <div class="num-card heart">
-          <div class="k"><span lang="ar">الضغط</span><span lang="en">Blood pressure</span></div>
-          <div class="v">&lt; 130/80</div>
-          <div class="bar up"></div>
-        </div>
-        <div class="num-card heart">
-          <div class="k">LDL</div>
-          <div class="v">&lt; 100 <small>mg/dL</small></div>
-          <div class="bar up"></div>
-        </div>
-      </div>
-      <p class="fine"><span lang="ar">قيم عامة للبالغين. هدفك يحدده طبيبك.</span><span lang="en">General adult values. Your doctor sets your target.</span></p>
+      <div id="quiz" class="quiz"></div>
     </div>
   </section>
 
@@ -166,5 +139,6 @@
   <script src="https://unpkg.com/@supabase/supabase-js@2.109.0"></script>
   <script src="js/common.js?v=5"></script>
   <script src="js/home.js?v=2"></script>
+  <script src="js/quiz.js?v=1"></script>
 </body>
 </html>
