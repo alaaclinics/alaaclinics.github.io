@@ -464,3 +464,19 @@ html[lang="en"] .doc-option strong { font-family: inherit; font-size: 17px; }
 /* v12: yellow next slot, Amiri names */
 .ticket .next { display: block; width: fit-content; max-width: 100%; margin-top: 6px; background: #ffe14d; padding: 4px 12px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .doc .dname { font-size: clamp(32px, 3.8vw, 42px); letter-spacing: 0; line-height: 1.4; }
+
+/* v14: one-line headline, organ sketches beside doctors */
+.home-hero h1.fit { white-space: nowrap; font-size: 50px; overflow: hidden; }
+.home-hero h1.fit br { display: none; }
+.doc { display: flex; align-items: center; gap: 14px; }
+.doc .dtxt { flex: 1; min-width: 0; }
+.doc .sketch { flex: none; width: 92px; height: 92px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.doc.endo .sketch { stroke: #8fd3b8; }
+.doc.endo .sketch .f { fill: #e3f5ec; }
+.doc.heart .sketch { stroke: #f2a39a; }
+.doc.heart .sketch .f { fill: #fdecea; }
+@media (max-width: 760px) { .doc .sketch { width: 76px; height: 76px; } }
+.doc .sketch { order: 2; } .doc { max-width: 520px; }
+.home-hero .wrap > div { min-width: 0; }
+.doc .dtxt { flex: 0 1 auto; }
+.doc { gap: 22px; }

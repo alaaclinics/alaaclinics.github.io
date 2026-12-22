@@ -49,3 +49,18 @@
     renderNext();
   })();
 })();
+
+// Keep the headline on one line: shrink the font until it fits its column
+(function () {
+  const h = document.querySelector('.home-hero h1.fit');
+  if (!h) return;
+  const fit = () => {
+    h.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(h).fontSize);
+    while (h.scrollWidth > h.clientWidth + 1 && size > 16) { size -= 1; h.style.fontSize = size + 'px'; }
+  };
+  window.addEventListener('resize', fit);
+  document.addEventListener('langchange', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
